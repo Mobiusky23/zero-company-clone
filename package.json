@@ -3,13 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=22.13.0"
+    "node": "22.x"
   },
   "scripts": {
     "content:build": "node scripts/compile-mdx.mjs",
-    "dev": "npm run content:build && vinext dev",
-    "build": "npm run content:build && vinext build",
-    "start": "vinext start",
+    "dev": "npm run content:build && next dev",
+    "build": "npm run content:build && next build",
+    "start": "next start",
+    "dev:vinext": "npm run content:build && vinext dev",
+    "build:vinext": "npm run content:build && vinext build",
+    "start:vinext": "vinext start",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next"
   },
   "dependencies": {
