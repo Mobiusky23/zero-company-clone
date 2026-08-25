@@ -14,7 +14,7 @@ export function HomePage({ locale = 'en' }: { locale?: Locale }) {
     <section className="hero yazs-hero" style={{backgroundImage:`url("${media.hero}")`}}>
       <div className="hero__shade"/>
       <div className="hero__content">
-        <p className="hero__eyebrow">{t.eyebrow}</p>
+        {t.eyebrow?<p className="hero__eyebrow">{t.eyebrow}</p>:null}
         <div className="yazs-wordmark yazs-wordmark--hero" aria-hidden="true"><span>YET ANOTHER</span><strong>ZOMBIE</strong><b>SURVIVORS</b></div>
         <h1 className="sr-only">{t.title}</h1>
         <p className="hero__description">{t.description}</p>
@@ -28,7 +28,7 @@ export function HomePage({ locale = 'en' }: { locale?: Locale }) {
       <div className="home-main">
         <section className="start-section" aria-labelledby="start-title">
           <p className="section-kicker">{t.startEyebrow}</p><h2 id="start-title">{t.startTitle}</h2>
-          <div className="guide-grid">{t.cards.map((card,index)=><a className="guide-card" href={index === 0 ? localHref(card.href) : localHref('/guides')} key={card.title}>
+          <div className="guide-grid">{t.cards.map((card,index)=><a className="guide-card" href={localHref(card.href)} key={card.title}>
             <img src={cardImages[index]} alt=""/><div className="guide-card__body"><span>{card.number.padStart(2,'0')}</span><h3>{card.title}</h3><p>{card.description}</p><b aria-hidden="true">↗</b></div>
           </a>)}</div>
         </section>
@@ -42,7 +42,7 @@ export function HomePage({ locale = 'en' }: { locale?: Locale }) {
       </div>
 
       <aside className="home-sidebar">
-        <section><h3>{t.sidebarTitle}</h3><nav><a href={localHref('/guides/beginner-guide')}>{t.primary}<span>↗</span></a><a href={localHref('/guides#best-team')}>{t.secondary}<span>↗</span></a><a href={localHref('/guides#tier-list')}>{t.tertiary}<span>↗</span></a></nav></section>
+        <section><h3>{t.sidebarTitle}</h3><nav><a href={localHref('/guides/beginner-guide')}>{t.primary}<span>↗</span></a><a href={localHref('/guides/best-team')}>{t.secondary}<span>↗</span></a><a href={localHref('/guides/tier-list')}>{t.tertiary}<span>↗</span></a></nav></section>
         <section><h3>{t.codesTitle}</h3><strong>{t.noCodes}</strong><p>{t.codesBody}</p></section>
         <section><h3>{t.officialTitle}</h3><nav><a href={officialLinks.game}>Official game page<span>↗</span></a><a href={officialLinks.discord}>Discord<span>↗</span></a><a href={officialLinks.youtube}>YouTube<span>↗</span></a><a href={officialLinks.steam}>Steam<span>↗</span></a></nav></section>
       </aside>

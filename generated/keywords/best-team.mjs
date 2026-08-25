@@ -3,7 +3,6 @@ import {ArticleShell} from '@/components/article-shell';
 import {ArticleImage} from '@/components/article-image';
 function _createMdxContent(props) {
   const _components = {
-    a: "a",
     em: "em",
     h2: "h2",
     li: "li",
@@ -48,8 +47,74 @@ function _createMdxContent(props) {
       children: "Use Tank as leader when survival is the main problem. Use Huntress as leader when the build already feels safe and faster boss kills are the priority. SWAT is a comfortable leader for players who prefer steady ranged damage without relying on a narrow combo."
     }), _jsx(_components.h2, {
       children: "Other strong team combinations"
-    }), _jsx(_components.p, {
-      children: "| Team | Best for | Why it works |\n|---|---|---|\n| SWAT + Tank + Engineer | New players and campaign progress | Simple weapons, dependable damage, and automated support |\n| Ghost + Medic + Pyro | Poison and close-range builds | Rapid hits, poison support, healing, and strong area damage |\n| Tank + Ghost + Pyro | Defensive Endurance runs | Tank absorbs pressure while Ghost and Pyro clear enemies around the squad |\n| Huntress + SWAT + Ghost | Critical-hit damage | Multiple fast attacks benefit from critical chance and damage bonuses |\n| Ranger + Huntress + Medic | Mobile support play | Critical scaling, companion pressure, healing, and good boss control |\n| Huntress + Medic + Engineer | Freeze/control builds | Crowd control and healing create room for turrets and precision attacks |"
+    }), _jsx("div", {
+      className: "article-table-wrap",
+      children: _jsxs("table", {
+        children: [_jsx("thead", {
+          children: _jsxs("tr", {
+            children: [_jsx("th", {
+              scope: "col",
+              children: "Team"
+            }), _jsx("th", {
+              scope: "col",
+              children: "Best for"
+            }), _jsx("th", {
+              scope: "col",
+              children: "Why it works"
+            })]
+          })
+        }), _jsxs("tbody", {
+          children: [_jsxs("tr", {
+            children: [_jsx("td", {
+              children: "SWAT + Tank + Engineer"
+            }), _jsx("td", {
+              children: "New players and campaign progress"
+            }), _jsx("td", {
+              children: "Simple weapons, dependable damage, and automated support"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "Ghost + Medic + Pyro"
+            }), _jsx("td", {
+              children: "Poison and close-range builds"
+            }), _jsx("td", {
+              children: "Rapid hits, poison support, healing, and strong area damage"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "Tank + Ghost + Pyro"
+            }), _jsx("td", {
+              children: "Defensive Endurance runs"
+            }), _jsx("td", {
+              children: "Tank absorbs pressure while Ghost and Pyro clear enemies around the squad"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "Huntress + SWAT + Ghost"
+            }), _jsx("td", {
+              children: "Critical-hit damage"
+            }), _jsx("td", {
+              children: "Multiple fast attacks benefit from critical chance and damage bonuses"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "Ranger + Huntress + Medic"
+            }), _jsx("td", {
+              children: "Mobile support play"
+            }), _jsx("td", {
+              children: "Critical scaling, companion pressure, healing, and good boss control"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "Huntress + Medic + Engineer"
+            }), _jsx("td", {
+              children: "Freeze/control builds"
+            }), _jsx("td", {
+              children: "Crowd control and healing create room for turrets and precision attacks"
+            })]
+          })]
+        })]
+      })
     }), _jsx(_components.h2, {
       children: "How to build the team correctly"
     }), _jsx(_components.p, {
@@ -72,24 +137,6 @@ function _createMdxContent(props) {
       children: "Source Notes"
     }), _jsx(_components.p, {
       children: "The Steam discussion contains player-tested team ideas and damage-type observations. The second source provides post-1.0 team recommendations. Community builds are useful starting points, but balance changes and personal upgrade choices can alter their results."
-    }), _jsx(_components.h2, {
-      children: "Collected sources"
-    }), _jsxs(_components.p, {
-      children: ["This page uses only the supplied research sources. Store, catalog, price, compatibility, and patch-sensitive details can change; where the collected sources do not resolve a point, it is marked ", _jsx(_components.strong, {
-        children: "待确认"
-      }), "."]
-    }), _jsxs(_components.ul, {
-      children: ["\n", _jsx(_components.li, {
-        children: _jsx(_components.a, {
-          href: "https://steamcommunity.com/app/2163330/discussions/0/599662719724277552/",
-          children: "Collected source 1"
-        })
-      }), "\n", _jsx(_components.li, {
-        children: _jsx(_components.a, {
-          href: "https://yet-another-zombie-survivors.online/best-team/",
-          children: "Collected source 2"
-        })
-      }), "\n"]
     })]
   });
 }

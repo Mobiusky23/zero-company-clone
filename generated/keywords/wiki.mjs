@@ -3,7 +3,6 @@ import {ArticleShell} from '@/components/article-shell';
 import {ArticleImage} from '@/components/article-image';
 function _createMdxContent(props) {
   const _components = {
-    a: "a",
     em: "em",
     h2: "h2",
     li: "li",
@@ -27,8 +26,65 @@ function _createMdxContent(props) {
       alt: "Yet Another Zombie Survivors Wiki Guide official game visual"
     }), _jsx(_components.h2, {
       children: "Quick facts"
-    }), _jsx(_components.p, {
-      children: "| Topic | Current information |\n|---|---|\n| Full release | August 20, 2026 |\n| Squad size | One leader plus up to two rescued survivors |\n| Playable characters | Nine |\n| Maps | Five main arenas |\n| Final map | Bio Lab |\n| Platforms | PC, PS4, PS5, Xbox One, Xbox Series X|S; Switch announced; exact date 待确认 |\n| Core modes | Default survival, Hardcore, Endurance, Boss Rush, Infinite unlocks, Torments |"
+    }), _jsx("div", {
+      className: "article-table-wrap",
+      children: _jsxs("table", {
+        children: [_jsx("thead", {
+          children: _jsxs("tr", {
+            children: [_jsx("th", {
+              scope: "col",
+              children: "Topic"
+            }), _jsx("th", {
+              scope: "col",
+              children: "Current information"
+            })]
+          })
+        }), _jsxs("tbody", {
+          children: [_jsxs("tr", {
+            children: [_jsx("td", {
+              children: "Full release"
+            }), _jsx("td", {
+              children: "August 20, 2026"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "Squad size"
+            }), _jsx("td", {
+              children: "One leader plus up to two rescued survivors"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "Playable characters"
+            }), _jsx("td", {
+              children: "Nine"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "Maps"
+            }), _jsx("td", {
+              children: "Five main arenas"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "Final map"
+            }), _jsx("td", {
+              children: "Bio Lab"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "Platforms"
+            }), _jsx("td", {
+              children: "PC, PS4, PS5, Xbox One, Xbox Series X|S; Switch announced; exact date 待确认"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "Core modes"
+            }), _jsx("td", {
+              children: "Default survival, Hardcore, Endurance, Boss Rush, Infinite unlocks, Torments"
+            })]
+          })]
+        })]
+      })
     }), _jsx(_components.h2, {
       children: "Characters"
     }), _jsxs(_components.p, {
@@ -99,24 +155,6 @@ function _createMdxContent(props) {
       }), "\n"]
     }), _jsx(_components.p, {
       children: "Use this page as an overview, then consult a focused build, character, map, achievement, or platform guide for details that are sensitive to patches."
-    }), _jsx(_components.h2, {
-      children: "Collected sources"
-    }), _jsxs(_components.p, {
-      children: ["This page uses only the supplied research sources. Store, catalog, price, compatibility, and patch-sensitive details can change; where the collected sources do not resolve a point, it is marked ", _jsx(_components.strong, {
-        children: "待确认"
-      }), "."]
-    }), _jsxs(_components.ul, {
-      children: ["\n", _jsx(_components.li, {
-        children: _jsx(_components.a, {
-          href: "https://yetanotherzombie.wiki.gg/",
-          children: "Collected source 1"
-        })
-      }), "\n", _jsx(_components.li, {
-        children: _jsx(_components.a, {
-          href: "https://yet-another-zombie-survivors.fandom.com/wiki/Survivors",
-          children: "Collected source 2"
-        })
-      }), "\n"]
     })]
   });
 }

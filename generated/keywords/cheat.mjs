@@ -3,7 +3,6 @@ import {ArticleShell} from '@/components/article-shell';
 import {ArticleImage} from '@/components/article-image';
 function _createMdxContent(props) {
   const _components = {
-    a: "a",
     br: "br",
     em: "em",
     h2: "h2",
@@ -77,24 +76,6 @@ function _createMdxContent(props) {
       children: "Bottom line"
     }), _jsx(_components.p, {
       children: "WeMod is the simpler option for users who accept a managed trainer, while Cheat Engine tables offer more granular controls but demand more technical care. Neither method is official, and neither should be assumed compatible with version 1.0 without a current confirmation."
-    }), _jsx(_components.h2, {
-      children: "Collected sources"
-    }), _jsxs(_components.p, {
-      children: ["This page uses only the supplied research sources. Store, catalog, price, compatibility, and patch-sensitive details can change; where the collected sources do not resolve a point, it is marked ", _jsx(_components.strong, {
-        children: "待确认"
-      }), "."]
-    }), _jsxs(_components.ul, {
-      children: ["\n", _jsx(_components.li, {
-        children: _jsx(_components.a, {
-          href: "https://www.wemod.com/cheats/yet-another-zombie-survivors-trainers",
-          children: "Collected source 1"
-        })
-      }), "\n", _jsx(_components.li, {
-        children: _jsx(_components.a, {
-          href: "https://opencheattables.com/viewtopic.php?t=1876",
-          children: "Collected source 2"
-        })
-      }), "\n"]
     })]
   });
 }

@@ -3,7 +3,6 @@ import {ArticleShell} from '@/components/article-shell';
 import {ArticleImage} from '@/components/article-image';
 function _createMdxContent(props) {
   const _components = {
-    a: "a",
     em: "em",
     h2: "h2",
     li: "li",
@@ -104,24 +103,6 @@ function _createMdxContent(props) {
       }), "\n"]
     }), _jsx(_components.p, {
       children: "The supplied GamesPress announcement helps confirm the major 1.0 launch scope, while the official Xbox Store should be treated as the live source for price, availability, and platform capabilities."
-    }), _jsx(_components.h2, {
-      children: "Collected sources"
-    }), _jsxs(_components.p, {
-      children: ["This page uses only the supplied research sources. Store, catalog, price, compatibility, and patch-sensitive details can change; where the collected sources do not resolve a point, it is marked ", _jsx(_components.strong, {
-        children: "待确认"
-      }), "."]
-    }), _jsxs(_components.ul, {
-      children: ["\n", _jsx(_components.li, {
-        children: _jsx(_components.a, {
-          href: "https://www.xbox.com/en-US/games/store/yet-another-zombie-survivors/9nck0fxql38f",
-          children: "Collected source 1"
-        })
-      }), "\n", _jsx(_components.li, {
-        children: _jsx(_components.a, {
-          href: "https://www.gamespress.com/Yet-Another-Zombie-Survivors-Massive-10-Launch-Brings-Four-Major-Updat",
-          children: "Collected source 2"
-        })
-      }), "\n"]
     })]
   });
 }

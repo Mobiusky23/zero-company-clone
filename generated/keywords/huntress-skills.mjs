@@ -3,14 +3,12 @@ import {ArticleShell} from '@/components/article-shell';
 import {ArticleImage} from '@/components/article-image';
 function _createMdxContent(props) {
   const _components = {
-    a: "a",
     h2: "h2",
     h3: "h3",
     li: "li",
     ol: "ol",
     p: "p",
     strong: "strong",
-    ul: "ul",
     ...props.components
   };
   return _jsxs(ArticleShell, {
@@ -83,24 +81,6 @@ function _createMdxContent(props) {
       children: "Is Huntress good for beginners?"
     }), _jsx(_components.p, {
       children: "Huntress is strong but less forgiving than Tank or SWAT. New players should pair her with reliable crowd clearing and avoid taking only slow, single-target attacks. Once critical upgrades are established, she becomes one of the most effective boss killers in the roster."
-    }), _jsx(_components.h2, {
-      children: "Collected sources"
-    }), _jsxs(_components.p, {
-      children: ["This page uses only the supplied research sources. Store, catalog, price, compatibility, and patch-sensitive details can change; where the collected sources do not resolve a point, it is marked ", _jsx(_components.strong, {
-        children: "待确认"
-      }), "."]
-    }), _jsxs(_components.ul, {
-      children: ["\n", _jsx(_components.li, {
-        children: _jsx(_components.a, {
-          href: "https://yet-another-zombie-survivors.fandom.com/wiki/Huntress",
-          children: "Collected source 1"
-        })
-      }), "\n", _jsx(_components.li, {
-        children: _jsx(_components.a, {
-          href: "https://yetanotherzombie.wiki.gg/wiki/Huntress",
-          children: "Collected source 2"
-        })
-      }), "\n"]
     })]
   });
 }

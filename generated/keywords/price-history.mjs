@@ -3,7 +3,6 @@ import {ArticleShell} from '@/components/article-shell';
 import {ArticleImage} from '@/components/article-image';
 function _createMdxContent(props) {
   const _components = {
-    a: "a",
     em: "em",
     h2: "h2",
     li: "li",
@@ -34,8 +33,42 @@ function _createMdxContent(props) {
       alt: "Yet Another Zombie Survivors Price History and Lowest Price official game visual"
     }), _jsx(_components.h2, {
       children: "Current and historical prices"
-    }), _jsx(_components.p, {
-      children: "| Region | Regular/current reference | Recorded low |\n|---|---:|---:|\n| United States | $14.99 regular; $9.74 launch sale | $6.99 |\n| Hong Kong | HK$61.75 during the checked promotion | HK$46.20 |"
+    }), _jsx("div", {
+      className: "article-table-wrap",
+      children: _jsxs("table", {
+        children: [_jsx("thead", {
+          children: _jsxs("tr", {
+            children: [_jsx("th", {
+              scope: "col",
+              children: "Region"
+            }), _jsx("th", {
+              scope: "col",
+              children: "Regular/current reference"
+            }), _jsx("th", {
+              scope: "col",
+              children: "Recorded low"
+            })]
+          })
+        }), _jsxs("tbody", {
+          children: [_jsxs("tr", {
+            children: [_jsx("td", {
+              children: "United States"
+            }), _jsx("td", {
+              children: "$14.99 regular; $9.74 launch sale"
+            }), _jsx("td", {
+              children: "$6.99"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "Hong Kong"
+            }), _jsx("td", {
+              children: "HK$61.75 during the checked promotion"
+            }), _jsx("td", {
+              children: "HK$46.20"
+            })]
+          })]
+        })]
+      })
     }), _jsx(_components.p, {
       children: "These figures reflect the SteamDB record visible on the review date. Regional pricing, currency conversion, VAT, and store-specific promotions can produce different totals."
     }), _jsx(_components.h2, {
@@ -80,24 +113,6 @@ function _createMdxContent(props) {
       children: "Quick price summary"
     }), _jsx(_components.p, {
       children: "The regular US Steam price is $14.99, the checked 1.0 launch price is $9.74, and the recorded US historical low is $6.99. Use the linked trackers for live data before publishing or making a purchase decision."
-    }), _jsx(_components.h2, {
-      children: "Collected sources"
-    }), _jsxs(_components.p, {
-      children: ["This page uses only the supplied research sources. Store, catalog, price, compatibility, and patch-sensitive details can change; where the collected sources do not resolve a point, it is marked ", _jsx(_components.strong, {
-        children: "待确认"
-      }), "."]
-    }), _jsxs(_components.ul, {
-      children: ["\n", _jsx(_components.li, {
-        children: _jsx(_components.a, {
-          href: "https://steamdb.info/app/2163330/",
-          children: "Collected source 1"
-        })
-      }), "\n", _jsx(_components.li, {
-        children: _jsx(_components.a, {
-          href: "https://isthereanydeal.com/game/yetanotherzombiesurvivors/history/",
-          children: "Collected source 2"
-        })
-      }), "\n"]
     })]
   });
 }

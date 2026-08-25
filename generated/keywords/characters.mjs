@@ -3,13 +3,10 @@ import {ArticleShell} from '@/components/article-shell';
 import {ArticleImage} from '@/components/article-image';
 function _createMdxContent(props) {
   const _components = {
-    a: "a",
     em: "em",
     h2: "h2",
-    li: "li",
     p: "p",
     strong: "strong",
-    ul: "ul",
     ...props.components
   };
   return _jsxs(ArticleShell, {
@@ -28,8 +25,98 @@ function _createMdxContent(props) {
       alt: "Yet Another Zombie Survivors Characters: Complete Version 1.0 Roster official game visual"
     }), _jsx(_components.h2, {
       children: "All playable characters"
-    }), _jsx(_components.p, {
-      children: "| Character | Main role | Good choice for |\n|---|---|---|\n| SWAT | Consistent ranged/kinetic damage | Beginners and automatic-weapon builds |\n| Tank | Durability and heavy weapons | Safe progression and defensive teams |\n| Engineer | Turrets, shields, automated damage | Area control and cooldown builds |\n| Huntress | Critical hits and boss damage | Precision and critical builds |\n| Ghost | Fast attacks and close-range pressure | Multi-hit, poison, and cooldown builds |\n| Medic | Healing, sustain, and poison support | Endurance and teams that need recovery |\n| Pyro | Fire and broad area damage | Crowd clearing and elemental builds |\n| Mechanic | Mechanical weapons and utility | Specialized automated or equipment setups |\n| Ranger | Crossbow, animal companions, support | Critical, luck, healing, and mobile teams |"
+    }), _jsx("div", {
+      className: "article-table-wrap",
+      children: _jsxs("table", {
+        children: [_jsx("thead", {
+          children: _jsxs("tr", {
+            children: [_jsx("th", {
+              scope: "col",
+              children: "Character"
+            }), _jsx("th", {
+              scope: "col",
+              children: "Main role"
+            }), _jsx("th", {
+              scope: "col",
+              children: "Good choice for"
+            })]
+          })
+        }), _jsxs("tbody", {
+          children: [_jsxs("tr", {
+            children: [_jsx("td", {
+              children: "SWAT"
+            }), _jsx("td", {
+              children: "Consistent ranged/kinetic damage"
+            }), _jsx("td", {
+              children: "Beginners and automatic-weapon builds"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "Tank"
+            }), _jsx("td", {
+              children: "Durability and heavy weapons"
+            }), _jsx("td", {
+              children: "Safe progression and defensive teams"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "Engineer"
+            }), _jsx("td", {
+              children: "Turrets, shields, automated damage"
+            }), _jsx("td", {
+              children: "Area control and cooldown builds"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "Huntress"
+            }), _jsx("td", {
+              children: "Critical hits and boss damage"
+            }), _jsx("td", {
+              children: "Precision and critical builds"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "Ghost"
+            }), _jsx("td", {
+              children: "Fast attacks and close-range pressure"
+            }), _jsx("td", {
+              children: "Multi-hit, poison, and cooldown builds"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "Medic"
+            }), _jsx("td", {
+              children: "Healing, sustain, and poison support"
+            }), _jsx("td", {
+              children: "Endurance and teams that need recovery"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "Pyro"
+            }), _jsx("td", {
+              children: "Fire and broad area damage"
+            }), _jsx("td", {
+              children: "Crowd clearing and elemental builds"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "Mechanic"
+            }), _jsx("td", {
+              children: "Mechanical weapons and utility"
+            }), _jsx("td", {
+              children: "Specialized automated or equipment setups"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "Ranger"
+            }), _jsx("td", {
+              children: "Crossbow, animal companions, support"
+            }), _jsx("td", {
+              children: "Critical, luck, healing, and mobile teams"
+            })]
+          })]
+        })]
+      })
     }), _jsx(_components.h2, {
       children: "SWAT"
     }), _jsx(_components.p, {
@@ -78,24 +165,6 @@ function _createMdxContent(props) {
       children: "Source note"
     }), _jsx(_components.p, {
       children: "Community wikis are helpful references, but individual pages can lag behind patches. This roster includes the Ranger and other version 1.0 additions that may be absent from older character lists."
-    }), _jsx(_components.h2, {
-      children: "Collected sources"
-    }), _jsxs(_components.p, {
-      children: ["This page uses only the supplied research sources. Store, catalog, price, compatibility, and patch-sensitive details can change; where the collected sources do not resolve a point, it is marked ", _jsx(_components.strong, {
-        children: "待确认"
-      }), "."]
-    }), _jsxs(_components.ul, {
-      children: ["\n", _jsx(_components.li, {
-        children: _jsx(_components.a, {
-          href: "https://yetanotherzombie.wiki.gg/wiki/Survivors",
-          children: "Collected source 1"
-        })
-      }), "\n", _jsx(_components.li, {
-        children: _jsx(_components.a, {
-          href: "https://yet-another-zombie-survivors.fandom.com/wiki/Survivors",
-          children: "Collected source 2"
-        })
-      }), "\n"]
     })]
   });
 }

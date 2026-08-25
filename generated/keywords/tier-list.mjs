@@ -3,7 +3,6 @@ import {ArticleShell} from '@/components/article-shell';
 import {ArticleImage} from '@/components/article-image';
 function _createMdxContent(props) {
   const _components = {
-    a: "a",
     em: "em",
     h2: "h2",
     li: "li",
@@ -26,8 +25,58 @@ function _createMdxContent(props) {
       alt: "Yet Another Zombie Survivors Tier List for Version 1.0 official game visual"
     }), _jsx(_components.h2, {
       children: "Provisional community version 1.0 tier list"
-    }), _jsx(_components.p, {
-      children: "| Tier | Characters | Why |\n|---|---|---|\n| S | Tank, SWAT, Medic | Consistent value, strong team fit, and forgiving performance across many modes |\n| A | Ghost, Engineer, Huntress | Excellent in focused builds, but more dependent on upgrades, positioning, or teammates |\n| B | Pyro | Strong crowd coverage but less universally useful than the top all-rounders |\n| 待确认 | Mechanic, Ranger | Newer/current context has less comparable community evidence than the older roster |"
+    }), _jsx("div", {
+      className: "article-table-wrap",
+      children: _jsxs("table", {
+        children: [_jsx("thead", {
+          children: _jsxs("tr", {
+            children: [_jsx("th", {
+              scope: "col",
+              children: "Tier"
+            }), _jsx("th", {
+              scope: "col",
+              children: "Characters"
+            }), _jsx("th", {
+              scope: "col",
+              children: "Why"
+            })]
+          })
+        }), _jsxs("tbody", {
+          children: [_jsxs("tr", {
+            children: [_jsx("td", {
+              children: "S"
+            }), _jsx("td", {
+              children: "Tank, SWAT, Medic"
+            }), _jsx("td", {
+              children: "Consistent value, strong team fit, and forgiving performance across many modes"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "A"
+            }), _jsx("td", {
+              children: "Ghost, Engineer, Huntress"
+            }), _jsx("td", {
+              children: "Excellent in focused builds, but more dependent on upgrades, positioning, or teammates"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "B"
+            }), _jsx("td", {
+              children: "Pyro"
+            }), _jsx("td", {
+              children: "Strong crowd coverage but less universally useful than the top all-rounders"
+            })]
+          }), _jsxs("tr", {
+            children: [_jsx("td", {
+              children: "待确认"
+            }), _jsx("td", {
+              children: "Mechanic, Ranger"
+            }), _jsx("td", {
+              children: "Newer/current context has less comparable community evidence than the older roster"
+            })]
+          })]
+        })]
+      })
     }), _jsx(_components.p, {
       children: "The “待确认” label is deliberate. Ranger was added in version 1.0, and the supplied older discussion does not include Ranger or Mechanic. Assigning them a confident letter based on that source would be misleading."
     }), _jsx(_components.h2, {
@@ -108,24 +157,6 @@ function _createMdxContent(props) {
       }), "\n"]
     }), _jsx(_components.p, {
       children: "Team synergy matters more than a one-letter difference. A completed A-tier build with matching upgrades will outperform a scattered S-tier squad."
-    }), _jsx(_components.h2, {
-      children: "Collected sources"
-    }), _jsxs(_components.p, {
-      children: ["This page uses only the supplied research sources. Store, catalog, price, compatibility, and patch-sensitive details can change; where the collected sources do not resolve a point, it is marked ", _jsx(_components.strong, {
-        children: "待确认"
-      }), "."]
-    }), _jsxs(_components.ul, {
-      children: ["\n", _jsx(_components.li, {
-        children: _jsx(_components.a, {
-          href: "https://steamcommunity.com/app/2163330/discussions/0/7015010673774313831/",
-          children: "Collected source 1"
-        })
-      }), "\n", _jsx(_components.li, {
-        children: _jsx(_components.a, {
-          href: "https://en.namu.wiki/w/Yet%20Another%20Zombie%20Survivors/%EB%8A%A5%EB%A0%A5%EA%B3%BC%20%EA%B0%95%ED%99%94",
-          children: "Collected source 2"
-        })
-      }), "\n"]
     })]
   });
 }

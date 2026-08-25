@@ -6,6 +6,34 @@ const sourceRoot=path.resolve(projectRoot,'..','Content');
 const outputRoot=path.resolve(projectRoot,'content','keywords');
 const pages=JSON.parse(await readFile(path.resolve(projectRoot,'data','keyword-pages.json'),'utf8'));
 
+const escapeHtml=(value)=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const splitTableRow=(line,columnCount)=>{
+  const cells=line.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(cell=>cell.trim());
+  if(columnCount && cells.length>columnCount)return [...cells.slice(0,columnCount-1),cells.slice(columnCount-1).join('|')];
+  return cells;
+};
+const convertTables=(markdown)=>{
+  const lines=markdown.split('\n');
+  const output=[];
+  for(let index=0;index<lines.length;index++){
+    const next=lines[index+1] ?? '';
+    if(/^\s*\|.*\|\s*$/.test(lines[index]) && /^\s*\|(?:\s*:?-{3,}:?\s*\|)+\s*$/.test(next)){
+      const headers=splitTableRow(lines[index]);
+      const rows=[];
+      index+=2;
+      while(index<lines.length && /^\s*\|.*\|\s*$/.test(lines[index])){rows.push(splitTableRow(lines[index],headers.length));index++;}
+      index--;
+      output.push('<div className="article-table-wrap">');
+      output.push('<table>');
+      output.push(`<thead><tr>${headers.map(cell=>`<th scope="col">${escapeHtml(cell)}</th>`).join('')}</tr></thead>`);
+      output.push(`<tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td>${escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}</tbody>`);
+      output.push('</table>');
+      output.push('</div>');
+    }else output.push(lines[index]);
+  }
+  return output.join('\n');
+};
+
 const cleanBody=(slug,body)=>{
   let cleaned=body
     .replace(/and a total of 88 achievements/g,'and expanded achievement content')
@@ -15,7 +43,7 @@ const cleanBody=(slug,body)=>{
     .replace(/has informally expressed hope for a release by the end of September 2026\./,'was reported as hoping for a release by the end of September 2026, but that target is **待确认** and is not a release date.')
     .replace(/\*\*No\. Yet Another Zombie Survivors is not currently listed as included with Xbox Game Pass or PC Game Pass\.\*\*/,'**The checked Xbox listing did not show Game Pass inclusion as of August 25, 2026. Current catalog status should be rechecked; any later inclusion is 待确认.**')
     .replace(/There is no confirmed Game Pass date in the supplied sources\./,'A future Game Pass date is **待确认** because the supplied sources contain no announcement.')
-    .replace(/\*\*Currency:\*\* Uncertain/,'**Currency:** 待确认')
+    .replace(/\*\*Currency:\*\* Uncertain/,'**Current compatibility:** 待确认')
     .replace(/Evaluation pending/g,'待确认')
     .replace(/evaluation pending/g,'待确认')
     .replace(/Switch planned shortly after/,'Switch announced; exact date 待确认')
@@ -34,7 +62,6 @@ await mkdir(outputRoot,{recursive:true});
 
 for(const page of pages){
   const raw=await readFile(path.resolve(sourceRoot,page.source),'utf8');
-  const urls=[...raw.matchAll(/^\d+\.\s+(https?:\/\/\S+)/gm)].map(match=>match[1]);
   const pageContent=raw.split('## Page Content')[1]?.trim();
   if(!pageContent) throw new Error(`Missing Page Content in ${page.source}`);
   const lines=pageContent.split(/\r?\n/);
@@ -43,11 +70,10 @@ for(const page of pages){
   let reviewed='Sources reviewed August 25, 2026';
   const review=body.match(/^\*([^\n]+)\*\s*/);
   if(review){reviewed=review[1];body=body.slice(review[0].length).trim();}
-  body=cleanBody(page.slug,body);
+  body=convertTables(cleanBody(page.slug,body));
   const firstBreak=body.indexOf('\n\n');
   if(firstBreak>0){body=`${body.slice(0,firstBreak)}\n\n<ArticleImage src=${JSON.stringify(page.image)} alt=${JSON.stringify(`${heading} official game visual`)} />\n\n${body.slice(firstBreak+2)}`;}
-  const sources=urls.map((url,index)=>`- [Collected source ${index+1}](${url})`).join('\n');
-  const mdx=`import { ArticleShell } from '@/components/article-shell'\nimport { ArticleImage } from '@/components/article-image'\n\n<ArticleShell locale="en" eyebrow=${JSON.stringify(page.category)} title=${JSON.stringify(heading)} date=${JSON.stringify(reviewed)}>\n\n${body}\n\n## Collected sources\n\nThis page uses only the supplied research sources. Store, catalog, price, compatibility, and patch-sensitive details can change; where the collected sources do not resolve a point, it is marked **待确认**.\n\n${sources}\n\n</ArticleShell>\n`;
+  const mdx=`import { ArticleShell } from '@/components/article-shell'\nimport { ArticleImage } from '@/components/article-image'\n\n<ArticleShell locale="en" eyebrow=${JSON.stringify(page.category)} title=${JSON.stringify(heading)} date=${JSON.stringify(reviewed)}>\n\n${body}\n\n</ArticleShell>\n`;
   await writeFile(path.resolve(outputRoot,`${page.slug}.mdx`),mdx);
 }
 

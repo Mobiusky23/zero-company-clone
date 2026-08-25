@@ -3,7 +3,6 @@ import {ArticleShell} from '@/components/article-shell';
 import {ArticleImage} from '@/components/article-image';
 function _createMdxContent(props) {
   const _components = {
-    a: "a",
     br: "br",
     em: "em",
     h2: "h2",
@@ -98,24 +97,6 @@ function _createMdxContent(props) {
         children: [_jsx(_components.strong, {
           children: "Developer target?"
         }), " As soon as possible after version 1.0, informally hoped for by the end of September."]
-      }), "\n"]
-    }), _jsx(_components.h2, {
-      children: "Collected sources"
-    }), _jsxs(_components.p, {
-      children: ["This page uses only the supplied research sources. Store, catalog, price, compatibility, and patch-sensitive details can change; where the collected sources do not resolve a point, it is marked ", _jsx(_components.strong, {
-        children: "待确认"
-      }), "."]
-    }), _jsxs(_components.ul, {
-      children: ["\n", _jsx(_components.li, {
-        children: _jsx(_components.a, {
-          href: "https://gonintendo.com/contents/63113-yet-another-zombie-survivors-coming-to-switch-shortly-after-aug-2026",
-          children: "Collected source 1"
-        })
-      }), "\n", _jsx(_components.li, {
-        children: _jsx(_components.a, {
-          href: "https://gamefaqs.gamespot.com/switch/501142-yet-another-zombie-survivors/videos/1357684",
-          children: "Collected source 2"
-        })
       }), "\n"]
     })]
   });

@@ -13,11 +13,12 @@ const labels: Record<Locale, { guides: string; about: string; codes: string; pla
 export function SiteHeader({ locale = 'en' }: { locale?: Locale }) {
   const t = labels[locale];
   const prefix = locale === 'en' ? '' : `/${locale}`;
+  const home = `${prefix}/games/yet-another-zombie-survivors`;
   return <>
     <div className="ea-bar"><a href={official}>Awesome Games Studio</a><a href="https://discord.com/invite/m4JfXuS" aria-label={t.account}>◉</a></div>
     <nav className="game-nav" aria-label="Main">
-      <a href={`${prefix}/games/yet-another-zombie-survivors`} className="yazs-wordmark yazs-wordmark--nav"><span>YET ANOTHER</span><strong>ZOMBIE</strong><b>SURVIVORS</b></a>
-      <div className="game-nav__links"><a href={`${prefix}/guides`}>{t.guides}</a><a href="#about">{t.about}</a><a href="#codes">{t.codes}</a></div>
+      <a href={home} className="yazs-wordmark yazs-wordmark--nav"><span>YET ANOTHER</span><strong>ZOMBIE</strong><b>SURVIVORS</b></a>
+      <div className="game-nav__links"><a href={`${prefix}/guides`}>{t.guides}</a><a href={`${home}#about`}>{t.about}</a><a href={`${home}#codes`}>{t.codes}</a></div>
       <a className="button button--primary game-nav__cta" href={steam}>{t.play}<span>›</span></a>
     </nav>
   </>;

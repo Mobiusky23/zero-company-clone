@@ -3,7 +3,6 @@ import {ArticleShell} from '@/components/article-shell';
 import {ArticleImage} from '@/components/article-image';
 function _createMdxContent(props) {
   const _components = {
-    a: "a",
     br: "br",
     em: "em",
     h2: "h2",
@@ -84,7 +83,7 @@ function _createMdxContent(props) {
       children: [_jsx(_components.strong, {
         children: "Relevance:"
       }), " High for the trainer described by that page. ", _jsx(_components.strong, {
-        children: "Currency:"
+        children: "Current compatibility:"
       }), " 待确认, because the page targets a pre-1.0 build. Check the video description and comments for a current compatibility update."]
     }), _jsx(_components.h2, {
       children: "Trainer versus mod"
@@ -94,24 +93,6 @@ function _createMdxContent(props) {
       children: "Bottom line"
     }), _jsx(_components.p, {
       children: "WeMod is easier to operate, while the table offers more granular controls but was documented for an older game build. Neither is official. For a low-risk way to reduce difficulty, use in-game progression and difficulty settings instead."
-    }), _jsx(_components.h2, {
-      children: "Collected sources"
-    }), _jsxs(_components.p, {
-      children: ["This page uses only the supplied research sources. Store, catalog, price, compatibility, and patch-sensitive details can change; where the collected sources do not resolve a point, it is marked ", _jsx(_components.strong, {
-        children: "待确认"
-      }), "."]
-    }), _jsxs(_components.ul, {
-      children: ["\n", _jsx(_components.li, {
-        children: _jsx(_components.a, {
-          href: "https://www.wemod.com/cheats/yet-another-zombie-survivors-trainers",
-          children: "Collected source 1"
-        })
-      }), "\n", _jsx(_components.li, {
-        children: _jsx(_components.a, {
-          href: "https://opencheattables.com/viewtopic.php?t=1876",
-          children: "Collected source 2"
-        })
-      }), "\n"]
     })]
   });
 }

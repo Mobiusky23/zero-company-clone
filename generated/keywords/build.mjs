@@ -3,7 +3,6 @@ import {ArticleShell} from '@/components/article-shell';
 import {ArticleImage} from '@/components/article-image';
 function _createMdxContent(props) {
   const _components = {
-    a: "a",
     br: "br",
     em: "em",
     h2: "h2",
@@ -11,7 +10,6 @@ function _createMdxContent(props) {
     ol: "ol",
     p: "p",
     strong: "strong",
-    ul: "ul",
     ...props.components
   };
   return _jsxs(ArticleShell, {
@@ -92,24 +90,6 @@ function _createMdxContent(props) {
       children: [_jsx(_components.strong, {
         children: "Relevance:"
       }), " High. It is directly connected to the build page and is useful as a visual supplement, although viewers should check the video's game version before copying exact values."]
-    }), _jsx(_components.h2, {
-      children: "Collected sources"
-    }), _jsxs(_components.p, {
-      children: ["This page uses only the supplied research sources. Store, catalog, price, compatibility, and patch-sensitive details can change; where the collected sources do not resolve a point, it is marked ", _jsx(_components.strong, {
-        children: "待确认"
-      }), "."]
-    }), _jsxs(_components.ul, {
-      children: ["\n", _jsx(_components.li, {
-        children: _jsx(_components.a, {
-          href: "https://yetanotherzombiesurvivors.wiki/players/builds/",
-          children: "Collected source 1"
-        })
-      }), "\n", _jsx(_components.li, {
-        children: _jsx(_components.a, {
-          href: "https://www.yetanotherzombiesurvivorswiki.wiki/builds/Yet-Another-Zombie-Survivors-best-build",
-          children: "Collected source 2"
-        })
-      }), "\n"]
     })]
   });
 }
