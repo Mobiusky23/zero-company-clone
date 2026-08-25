@@ -1,4 +1,0 @@
-import ArticleEn from '@/generated/news/lead-zero-company-to-victory/en.mjs';
-import ArticleZh from '@/generated/news/lead-zero-company-to-victory/zh-hans.mjs';
-export async function generateMetadata({params}:{params:Promise<{locale:string}>}){const {locale}=await params;const zh=locale==='zh-hans';const title=zh?'8月27日，率领零号连队走向胜利':'Lead Zero Company To Victory on August 27';const description=zh?'认识零号连队，了解如何在战场内外指挥他们。':'Meet Zero Company and discover how to command them on and off the battlefield.';const images=['https://drop-assets.ea.com/images/6zaJv42wpXWWFnQgY3PZxb/283ff0feda23a2fe4452dd5a501e9056/30.jpg'];return{title,description,openGraph:{title,description,images},twitter:{card:'summary_large_image',title,description,images}}}
-export default async function Page({params}:{params:Promise<{locale:string}>}){const {locale}=await params;return locale==='zh-hans'?<ArticleZh/>:<ArticleEn/>}

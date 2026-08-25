@@ -1,25 +1,24 @@
-const logo =
-  'https://drop-assets.ea.com/images/i1XBRrbTLisQq0DcX11MD/5dd713de588bcc95cb4503abe183c216/zerocompany-primary-logo-white.png?im=Resize=(600)&q=85';
+const official = 'https://awesomegamesstudio.com/blog/yazs/';
+const steam = 'https://store.steampowered.com/app/2163330/Yet_Another_Zombie_Survivors/';
 
-export function SiteHeader({ locale = 'en' }: { locale?: 'en' | 'zh-hans' }) {
-  const zh = locale === 'zh-hans';
-  const root = zh ? '/zh-hans/games/starwars/zero-company' : '/games/starwars/zero-company';
-  return (
-    <>
-      <div className="ea-bar">
-        <span>Electronic Arts</span>
-        <button aria-label={zh ? '账户' : 'Account'}>♙</button>
-      </div>
-      <nav className="game-nav" aria-label="Main">
-        <a href={root} className="game-nav__brand"><img src={logo} alt="Star Wars Zero Company" /></a>
-        <div className="game-nav__links">
-          <button>{zh ? '简介' : 'About'}⌄</button>
-          <a href={`${root}/news`}>{zh ? '消息' : 'News'}</a>
-        </div>
-        <a className="button button--primary game-nav__cta" href={`${root}/buy`}>
-          {zh ? '立即预购' : 'Pre-order Today'} <span>›</span>
-        </a>
-      </nav>
-    </>
-  );
+type Locale = 'en' | 'ru' | 'es' | 'de';
+
+const labels: Record<Locale, { guides: string; about: string; codes: string; play: string; account: string }> = {
+  en: { guides: 'Guides', about: 'About Game', codes: 'Codes', play: 'Play on Steam', account: 'Community' },
+  ru: { guides: 'Гайды', about: 'Об игре', codes: 'Коды', play: 'Играть в Steam', account: 'Сообщество' },
+  es: { guides: 'Guías', about: 'Sobre el juego', codes: 'Códigos', play: 'Jugar en Steam', account: 'Comunidad' },
+  de: { guides: 'Guides', about: 'Über das Spiel', codes: 'Codes', play: 'Auf Steam spielen', account: 'Community' },
+};
+
+export function SiteHeader({ locale = 'en' }: { locale?: Locale }) {
+  const t = labels[locale];
+  const prefix = locale === 'en' ? '' : `/${locale}`;
+  return <>
+    <div className="ea-bar"><a href={official}>Awesome Games Studio</a><a href="https://discord.com/invite/m4JfXuS" aria-label={t.account}>◉</a></div>
+    <nav className="game-nav" aria-label="Main">
+      <a href={`${prefix}/games/yet-another-zombie-survivors`} className="yazs-wordmark yazs-wordmark--nav"><span>YET ANOTHER</span><strong>ZOMBIE</strong><b>SURVIVORS</b></a>
+      <div className="game-nav__links"><a href={`${prefix}/guides`}>{t.guides}</a><a href="#about">{t.about}</a><a href="#codes">{t.codes}</a></div>
+      <a className="button button--primary game-nav__cta" href={steam}>{t.play}<span>›</span></a>
+    </nav>
+  </>;
 }

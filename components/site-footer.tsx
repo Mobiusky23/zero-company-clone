@@ -1,31 +1,18 @@
-import { LanguageSelect } from './language-select';
+import { officialLinks, type Locale } from '@/data/site-content';
 
-const marks = [
-  ['https://drop-assets.ea.com/images/2H2mfdlK701fZAgcrrS4c9/c49d8c949d5a3ba22f4dbe1fd3c8a5fa/bit-reactor-logo-b-w-alternate.svg', 'Bit Reactor'],
-  ['https://drop-assets.ea.com/images/8YHkXLyAprUEep0AwryXa/f9c13f81f7f4d5067c9df0ed20f760a0/star-wars-2__1_.svg', 'Star Wars'],
-  ['https://drop-assets.ea.com/images/i1XBRrbTLisQq0DcX11MD/5dd713de588bcc95cb4503abe183c216/zerocompany-primary-logo-white.png?im=Resize=(600)&q=85', 'Zero Company'],
-  ['https://drop-assets.ea.com/images/5WEbzggiWrdevakiP3ebsK/1daa36312fb13a2e4212b15bd0692bf4/lucas-film-games-logo-white.svg', 'Lucasfilm Games'],
-] as const;
+const labels: Record<Locale,{follow:string;language:string;back:string;home:string;guides:string;privacy:string;terms:string}> = {
+  en:{follow:'Official links',language:'Language',back:'Back to top',home:'Home',guides:'Guides',privacy:'Privacy',terms:'Terms'},
+  ru:{follow:'Официальные ссылки',language:'Язык',back:'Наверх',home:'Главная',guides:'Гайды',privacy:'Конфиденциальность',terms:'Условия'},
+  es:{follow:'Enlaces oficiales',language:'Idioma',back:'Volver arriba',home:'Inicio',guides:'Guías',privacy:'Privacidad',terms:'Términos'},
+  de:{follow:'Offizielle Links',language:'Sprache',back:'Nach oben',home:'Start',guides:'Guides',privacy:'Datenschutz',terms:'Bedingungen'},
+};
 
-export function SiteFooter({ locale = 'en' }: { locale?: 'en' | 'zh-hans' }) {
-  const zh = locale === 'zh-hans';
-  const root = zh ? '/zh-hans/games/starwars/zero-company' : '/games/starwars/zero-company';
-  return (
-    <footer className="site-footer">
-      <div className="social-row">
-        <span>{zh ? '关注我们' : 'Follow us'}</span>
-        <div><a href="#">f</a><a href="#">𝕏</a><a href="#">▶</a><a href="#">◎</a><a href="#">◖◗</a></div>
-      </div>
-      <div className="footer-tools">
-        <label>{zh ? '语言' : 'Language'}<LanguageSelect locale={locale}/></label>
-        <a href="#top">{zh ? '返回顶部' : 'Back to top'} ↑</a>
-      </div>
-      <div className="footer-marks"><span className="ea-round">EA</span>{marks.map(([src, alt]) => <img key={alt} src={src} alt={alt} />)}</div>
-      <div className="footer-links">
-        <nav><a href={root}>{zh ? '主页' : 'Home'}</a><a href={`${root}/buy`}>{zh ? '预购' : 'Pre-Order'}</a><a href={`${root}/news`}>{zh ? '新闻' : 'News'}</a><a href="#">EA app for Windows</a><a href="#">Strategy Games</a><a href="#">Sci-Fi Games</a></nav>
-        <p>{zh ? '适用条款和限制。STAR WARS © & TM 2026 Lucasfilm Ltd. 保留所有权利。' : 'Conditions and restrictions apply. STAR WARS © & TM 2026 Lucasfilm Ltd. All rights reserved.'}</p>
-      </div>
-      <div className="legal"><span>© 2026 Electronic Arts Inc.</span><nav><a href="#">Help</a><a href="#">Legal &amp; Privacy</a><a href="#">Refunds</a><a href="#">Online Service Updates</a></nav></div>
-    </footer>
-  );
+export function SiteFooter({ locale = 'en' }: { locale?: Locale }) {
+  const t=labels[locale]; const prefix=locale==='en'?'':`/${locale}`;
+  return <footer className="site-footer">
+    <div className="social-row"><span>{t.follow}</span><div><a href={officialLinks.game}>Official site</a><a href={officialLinks.discord}>Discord</a><a href={officialLinks.youtube}>YouTube</a><a href={officialLinks.steam}>Steam</a></div></div>
+    <div className="footer-tools"><a href="#top">{t.back} ↑</a></div>
+    <div className="footer-about"><div className="yazs-wordmark yazs-wordmark--footer" aria-label="Yet Another Zombie Survivors"><span>YET ANOTHER</span><strong>ZOMBIE</strong><b>SURVIVORS</b></div><div><h2>Yet Another Zombie Survivors Wiki</h2><p>An independent, fan-made guide hub for Yet Another Zombie Survivors players. We organize current guides for teams, builds, characters, maps, items, platforms, and buying information. This site is not affiliated with or endorsed by Awesome Games Studio.</p><p>Yet Another Zombie Survivors is a squad-based bullet heaven roguelite about building powerful synergies against the undead.</p></div></div>
+    <div className="footer-links"><nav><a href={`${prefix}/games/yet-another-zombie-survivors`}>{t.home}</a><a href={`${prefix}/guides`}>{t.guides}</a><a href="/privacy">{t.privacy}</a><a href="/terms">{t.terms}</a></nav><p>Fan-made community wiki. Game names and assets belong to their respective owners.</p></div>
+  </footer>;
 }

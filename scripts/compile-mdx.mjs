@@ -1,5 +1,5 @@
 import { compile } from '@mdx-js/mdx';
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 
 const sourceRoot = path.resolve('content');
@@ -15,6 +15,8 @@ async function walk(directory) {
   }
   return files;
 }
+
+await rm(outputRoot, { recursive: true, force: true });
 
 for (const sourcePath of await walk(sourceRoot)) {
   const relativePath = path.relative(sourceRoot, sourcePath).replace(/\.mdx$/, '.mjs');

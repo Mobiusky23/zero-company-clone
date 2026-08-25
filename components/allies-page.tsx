@@ -1,14 +1,17 @@
 import { SiteHeader } from './site-header';
 import { SiteFooter } from './site-footer';
+import { copy, media, type Locale } from '@/data/site-content';
+import { keywordPages } from '@/data/keyword-pages';
 
-const allies = [
-  ['runa','Runa Blask','https://drop-assets.ea.com/images/48td1qnbDceB5U6rIY1Q8r/83e1fa12b7caa933e20dd75c84e6317f/StarWarsZeroCompany_Runa_1x1.jpg?im=Resize=(1280)&q=85'],
-  ['bennic','Bennic Halloren','https://drop-assets.ea.com/images/4BjHJ0VSyEH9Hxlwetw4wv/906b65d5929c878e61a653b8d6e8618c/StarWarsZeroCompany_Bennic_1x1.jpg?im=Resize=(1280)&q=85'],
-  ['neesh','Neesh Renark','https://drop-assets.ea.com/images/3iQ4BV3fcVcJrXP36lBqEq/27f6fe9fca0c088dbc8af10d49d88b79/StarWarsZeroCompany_Neesh_1x1.jpg?im=Resize=(1280)&q=85'],
-  ['meevo','M-3VO','https://drop-assets.ea.com/images/4sgd2ebEgzXQRmL9zExBCg/45763df4ff7d621e90393b88193ee347/StarWarsZeroCompany_M3VO_1x1.jpg?im=Resize=(1280)&q=85'],
-] as const;
+const images=[media.gameplay1,media.gameplay2,media.gameplay3,media.progression];
+const featuredSlugs=['guide','best-team','tier-list','build'];
+const categories=['Guide','Platform and Release','Cheats and Mods','Keys and Pricing'] as const;
 
-export function AlliesPage({locale='en'}:{locale?:'en'|'zh-hans'}){
-  const zh=locale==='zh-hans'; const root=zh?'/zh-hans/games/starwars/zero-company':'/games/starwars/zero-company';
-  return <main id="top"><SiteHeader locale={locale}/><section className="allies-hero"><div className="allies-intro"><h1>{zh?'团队':'The Team'}</h1><p>{zh?'胜利不仅取决于战场上的干员，幕后支援人员同样确保每一次任务顺利完成。前往“巢穴”，认识让零号连队随时准备应对挑战的伙伴。':"The fight isn't just won by your Operators on the battlefield, there's also a behind-the-scenes support staff that ensures that every mission goes off without a hitch. Head to the Den and meet the crew that helps Zero Company to be ready for anything."}</p></div><div className="ally-grid">{allies.map(([slug,name,img])=><a href={`${root}/allies-hub/${slug}`} key={slug}><img src={img} alt={name}/><h3>{name}</h3><span>↗</span></a>)}</div></section><SiteFooter locale={locale}/></main>
+export function GuidesPage({locale='en'}:{locale?:Locale}){
+  const t=copy[locale]; const prefix=locale==='en'?'':`/${locale}`;
+  return <main id="top"><SiteHeader locale={locale}/><section className="guides-hero">
+    <div className="guides-intro"><p className="section-kicker">Wiki &amp; Guide</p><h1>{t.startTitle}</h1><p>{t.description}</p></div>
+    <div className="guide-hub-grid">{t.cards.map((card,index)=><article id={index===1?'best-team':index===2?'tier-list':undefined} key={card.title}><img src={images[index]} alt=""/><div><span>{card.number.padStart(2,'0')}</span><h2>{card.title}</h2><p>{card.description}</p><a className="button button--primary" href={`${prefix}/guides/${featuredSlugs[index]}`}>{index===0?t.primary:'Read guide'}</a></div></article>)}</div>
+    <section className="keyword-directory" aria-labelledby="all-guides"><p className="section-kicker">20 researched pages</p><h2 id="all-guides">All Keyword Guides</h2>{categories.map(category=><div className="keyword-group" key={category}><h3>{category}</h3><div>{keywordPages.filter(page=>page.category===category).map(page=><a href={`${prefix}/guides/${page.slug}`} key={page.slug}><span>{page.keyword}</span><b aria-hidden="true">↗</b><small>{page.description}</small></a>)}</div></div>)}</section>
+  </section><SiteFooter locale={locale}/></main>;
 }
